@@ -1,0 +1,17 @@
+/*
+This theme uses clean blue and white colours.
+The variables below change the same website layout without changing the HTML.
+*/
+:root {
+ --page-background: linear-gradient(180deg,#f7fbff,#eef5fb); --text-colour:#24313d;
+ --surface:#fff; --soft-background:#edf5fb; --header-background:rgba(255,255,255,.98);
+ --footer-background:#243b53; --footer-text:#fff; --footer-link:#d9efff;
+ --primary:#246b9f; --primary-dark:#174f78; --button-text:#fff;
+ --secondary:#dceefb; --secondary-text:#183b56; --link-colour:#17648f; --link-hover:#0f496b;
+ --nav-text:#2c3e50; --nav-active:#dceefb; --nav-active-text:#164d70;
+ --border-colour:#c8d8e5; --input-background:#fff; --focus-ring:rgba(36,107,159,.22);
+ --hero-background:linear-gradient(135deg,#fff,#dceefb); --shadow:rgba(31,58,82,.12);
+ --shadow-strong:rgba(31,58,82,.23); --price-colour:#145f87; --badge-background:#d9f3ff;
+ --badge-text:#15516f; --table-heading:#e6f2fa; --code-background:#eaf1f6;
+ --success:#247447; --error:#a62929; --warning:#c28a14;
+}

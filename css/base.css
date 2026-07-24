@@ -1,0 +1,280 @@
+/*
+This is the main CSS file used by the whole website.
+The comments explain the purpose of the menu, cards, forms, dashboard, graphs, and mobile layout.
+*/
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* This styles the body part of the website. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--page-background);
+    color: var(--text-colour);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    line-height: 1.65;
+    transition: background .3s ease, color .3s ease;
+}
+img, video { display: block; max-width: 100%; }
+a { color: var(--link-colour); }
+a:hover, a:focus { color: var(--link-hover); }
+button, input, select, textarea { font: inherit; }
+
+/* This styles the .visually-hidden part of the website. */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0;
+}
+/* This styles the .skip-link part of the website. */
+.skip-link {
+    position: fixed; top: -7rem; left: 1rem; z-index: 1000;
+    background: var(--primary); color: white; padding: .7rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+
+/* This styles the .site-header part of the website. */
+.site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--header-background);
+    border-bottom: 1px solid var(--border-colour);
+    box-shadow: 0 .25rem 1rem var(--shadow);
+}
+/* This styles the .header-inner part of the website. */
+.header-inner {
+    max-width: 1450px; margin: 0 auto; padding: .65rem 1rem;
+    display: flex; align-items: center; gap: .8rem;
+}
+.brand img { width: 205px; height: 64px; object-fit: contain; }
+.main-nav { display: flex; align-items: center; gap: .15rem; }
+/* This styles the .main-nav a, .header-tools a, .link-button part of the website. */
+.main-nav a, .header-tools a, .link-button {
+    border-radius: .65rem; color: var(--nav-text); font-weight: 700;
+    padding: .55rem .65rem; text-decoration: none;
+}
+.main-nav a:hover, .main-nav a:focus, .main-nav a.active,
+/* This styles the .header-tools a:hover, .header-tools a:focus part of the website. */
+.header-tools a:hover, .header-tools a:focus {
+    background: var(--nav-active); color: var(--nav-active-text);
+}
+.header-tools { margin-left: auto; display: flex; align-items: center; gap: .25rem; }
+/* This styles the .header-tools select part of the website. */
+.header-tools select {
+    width: auto; min-width: 110px; padding: .42rem;
+}
+.menu-button { display: none; }
+.inline-form, .theme-form { margin: 0; }
+/* This styles the .link-button part of the website. */
+.link-button {
+    border: 0; background: transparent; cursor: pointer;
+}
+.admin-link { outline: 2px solid var(--primary); }
+
+.site-main { max-width: 1240px; min-height: 68vh; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.page-heading { text-align: center; margin-bottom: 2rem; }
+/* This styles the .page-heading h1, .hero h1 part of the website. */
+.page-heading h1, .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.08; margin: 0 0 1rem;
+}
+.page-heading p { max-width: 75ch; margin: .5rem auto; }
+/* This styles the .section-heading part of the website. */
+.section-heading {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.5rem); margin: 3rem 0 1rem;
+}
+/* This styles the .hero part of the website. */
+.hero {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center;
+    padding: clamp(1.4rem, 5vw, 4rem); border-radius: 1.5rem;
+    border: 1px solid var(--border-colour); background: var(--hero-background);
+    overflow: hidden;
+}
+.hero img { border-radius: 1rem; box-shadow: 0 1rem 2rem var(--shadow-strong); }
+.hero-actions, .form-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+/* This styles the .button, button part of the website. */
+.button, button {
+    display: inline-block; border: 0; border-radius: .75rem; cursor: pointer;
+    background: var(--primary); color: var(--button-text); font-weight: 800;
+    padding: .78rem 1rem; text-decoration: none;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+/* This styles the .button:hover, button:hover, .button:focus, button:focus part of the website. */
+.button:hover, button:hover, .button:focus, button:focus {
+    transform: translateY(-2px); background: var(--primary-dark);
+    color: var(--button-text); box-shadow: 0 .5rem 1rem var(--shadow-strong);
+}
+.button-secondary { background: var(--secondary); color: var(--secondary-text); }
+.button-danger { background: var(--error); }
+.button-small { padding: .45rem .7rem; font-size: .9rem; }
+
+/* This styles the .card-grid, .product-grid, .stat-grid, .help-grid, .media-grid part of the website. */
+.card-grid, .product-grid, .stat-grid, .help-grid, .media-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.2rem;
+}
+/* This styles the .card, .product-card, .form-card, .panel, .stat-card, .media-card, .help-card part of the website. */
+.card, .product-card, .form-card, .panel, .stat-card, .media-card, .help-card {
+    background: var(--surface); border: 1px solid var(--border-colour);
+    border-radius: 1rem; box-shadow: 0 .45rem 1rem var(--shadow); padding: 1.2rem;
+}
+.product-card { display: flex; flex-direction: column; }
+.product-card img { aspect-ratio: 4/3; object-fit: cover; border-radius: .8rem; }
+.product-card h2, .product-card h3 { font-family: Georgia, serif; line-height: 1.2; }
+.product-card .button { margin-top: auto; text-align: center; }
+.price { color: var(--price-colour); font-size: 1.25rem; font-weight: 900; }
+/* This styles the .badge, .status-badge part of the website. */
+.badge, .status-badge {
+    display: inline-block; border-radius: 999px; padding: .25rem .7rem;
+    background: var(--badge-background); color: var(--badge-text); font-size: .83rem; font-weight: 900;
+}
+.stock-low { color: var(--error); font-weight: 800; }
+
+/* This styles the .filter-bar, .form-grid part of the website. */
+.filter-bar, .form-grid {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem;
+}
+.filter-bar { background: var(--surface); border: 1px solid var(--border-colour); border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; }
+.form-group.full, .form-actions, .result-box { grid-column: 1/-1; }
+label { display: block; font-weight: 800; margin-bottom: .3rem; }
+/* This styles the input, select, textarea part of the website. */
+input, select, textarea {
+    width: 100%; padding: .72rem; border: 1px solid var(--border-colour); border-radius: .65rem;
+    color: var(--text-colour); background: var(--input-background);
+}
+/* This styles the input:focus, select:focus, textarea:focus part of the website. */
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-ring);
+}
+fieldset { border: 1px solid var(--border-colour); border-radius: .8rem; padding: 1rem; }
+legend { font-weight: 900; padding: 0 .4rem; }
+
+.product-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2rem; align-items: start; }
+.product-detail > img, .product-image { border-radius: 1.2rem; border: 1px solid var(--border-colour); box-shadow: 0 .75rem 1.4rem var(--shadow); }
+.option-group { background: var(--soft-background); border-radius: .8rem; padding: .85rem; margin: .8rem 0; }
+.review { border-top: 1px solid var(--border-colour); padding: 1rem 0; }
+.stars { color: #d18b00; letter-spacing: .12rem; font-size: 1.15rem; }
+
+.alert { border-radius: .7rem; border-left: .4rem solid; padding: .9rem 1rem; margin: 0 0 1rem; background: var(--surface); }
+.alert-success { border-color: var(--success); }
+.alert-error { border-color: var(--error); }
+.alert-warning { border-color: var(--warning); }
+.alert-info { border-color: var(--primary); }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { border: 1px solid var(--border-colour); padding: .7rem; text-align: left; vertical-align: top; }
+th { background: var(--table-heading); }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.cart-item { display: grid; grid-template-columns: 110px 1fr auto; gap: 1rem; align-items: center; border-bottom: 1px solid var(--border-colour); padding: 1rem 0; }
+.cart-item img { width: 110px; aspect-ratio: 4/3; object-fit: cover; border-radius: .6rem; }
+.cart-summary { margin-left: auto; max-width: 430px; }
+
+.dashboard-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 1.2rem; }
+.admin-nav { align-self: start; position: sticky; top: 95px; }
+.admin-nav a { display: block; padding: .55rem; border-radius: .5rem; text-decoration: none; }
+.admin-nav a:hover { background: var(--soft-background); }
+
+/* This keeps the dashboard content inside the available page width. */
+.dashboard-content { min-width: 0; }
+
+/* These cards show the quick database totals. */
+.dashboard-stat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stat-card strong { font-size: 2rem; display: block; color: var(--price-colour); }
+
+/* These two graph cards use their own two-column layout. */
+.dashboard-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    align-items: start;
+}
+
+/* The graph card does not stretch down the full page. */
+.chart-box {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Chart.js fills this area, but the area has a safe fixed height. */
+.chart-area {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+/* This styles the .chart-area canvas part of the website. */
+.chart-area canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* This message appears before the store has any orders. */
+.chart-empty {
+    min-height: 260px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: var(--text-colour);
+    background: var(--soft-background);
+    border-radius: .8rem;
+    padding: 1rem;
+}
+
+.status-success { background: #d8f4e2; color: #145d31; }
+.status-error { background: #ffe0e0; color: #8b1d1d; }
+.status-warning { background: #fff0c9; color: #714e00; }
+.status-info { background: #dbeeff; color: #174f78; }
+.status-neutral { background: var(--soft-background); color: var(--text-colour); }
+.monitor-row { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border-colour); padding: .8rem 0; }
+
+#map { height: 520px; border-radius: 1rem; border: 1px solid var(--border-colour); }
+video, audio { width: 100%; border-radius: .7rem; }
+.training-step { display: none; }
+.training-step.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+code, pre { font-family: "Courier New", monospace; }
+code { background: var(--code-background); padding: .1rem .3rem; border-radius: .3rem; }
+pre { background: var(--code-background); padding: 1rem; border-radius: .8rem; overflow-x: auto; }
+.small-text { font-size: .9rem; }
+.center { text-align: center; }
+.text-right { text-align: right; }
+.empty-state { padding: 2rem; text-align: center; background: var(--surface); border-radius: 1rem; }
+
+.site-footer { background: var(--footer-background); color: var(--footer-text); border-top: 1px solid var(--border-colour); padding: 2rem 1rem; }
+.footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.site-footer a { color: var(--footer-link); }
+.site-footer h2 { font-size: 1.05rem; }
+
+/* This changes the layout when the browser becomes smaller. */
+@media (max-width: 1080px) {
+    .menu-button { display: inline-block; }
+    .main-nav { display: none; position: absolute; left: 1rem; right: 1rem; top: 82px; flex-direction: column; align-items: stretch; background: var(--header-background); border: 1px solid var(--border-colour); border-radius: .8rem; padding: .7rem; box-shadow: 0 .8rem 1.5rem var(--shadow-strong); }
+    .main-nav.open { display: flex; }
+    .header-tools { margin-left: auto; }
+    .help-link { display: none; }
+    .hero, .product-detail { grid-template-columns: 1fr; }
+    .card-grid, .product-grid, .stat-grid, .help-grid, .media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .dashboard-layout { grid-template-columns: 1fr; }
+    .admin-nav { position: static; }
+    .dashboard-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dashboard-charts { grid-template-columns: 1fr; }
+}
+/* This changes the layout when the browser becomes smaller. */
+@media (max-width: 700px) {
+    .brand img { width: 155px; height: 52px; }
+    .header-tools a:not(.admin-link), .theme-form { display: none; }
+    .card-grid, .product-grid, .stat-grid, .help-grid, .media-grid, .filter-bar, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+    .dashboard-stat-grid { grid-template-columns: 1fr; }
+    .chart-area { height: 260px; }
+    .site-main { padding-top: 1.2rem; }
+    .hero { padding: 1.25rem; }
+    .cart-item { grid-template-columns: 80px 1fr; }
+    .cart-item .cart-actions { grid-column: 1/-1; }
+}

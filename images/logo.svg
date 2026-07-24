@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160" role="img" aria-labelledby="logo-title">
+<title id="logo-title">TinyRoom Essentials logo</title>
+<rect width="520" height="160" rx="30" fill="#F6F0E8"/>
+<path d="M48 83L105 35l57 48v52H48z" fill="#6C7A5E"/>
+<path d="M78 135V92h54v43" fill="#FFF"/>
+<text x="185" y="76" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#343B32">TinyRoom</text>
+<text x="185" y="116" font-family="Arial, sans-serif" font-size="27" fill="#6C7A5E">ESSENTIALS</text>
+</svg>

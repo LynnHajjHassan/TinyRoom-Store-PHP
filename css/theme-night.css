@@ -1,0 +1,17 @@
+/*
+This theme uses dark navy and purple colours.
+The variables below change the same website layout without changing the HTML.
+*/
+:root {
+ --page-background:linear-gradient(180deg,#101522,#171d2d); --text-colour:#edf1ff;
+ --surface:#20283a; --soft-background:#29334a; --header-background:rgba(20,26,40,.98);
+ --footer-background:#0b0f18; --footer-text:#eef1ff; --footer-link:#c8d2ff;
+ --primary:#8d7ae6; --primary-dark:#7260c8; --button-text:#fff;
+ --secondary:#38435e; --secondary-text:#f2f4ff; --link-colour:#b9adff; --link-hover:#ded8ff;
+ --nav-text:#ecedff; --nav-active:#3c4561; --nav-active-text:#fff;
+ --border-colour:#47516a; --input-background:#151c2a; --focus-ring:rgba(141,122,230,.3);
+ --hero-background:linear-gradient(135deg,#252d42,#342d54); --shadow:rgba(0,0,0,.25);
+ --shadow-strong:rgba(0,0,0,.42); --price-colour:#c7bbff; --badge-background:#423c68;
+ --badge-text:#f0edff; --table-heading:#303a52; --code-background:#111725;
+ --success:#7dd8a6; --error:#ff9797; --warning:#e2b94f;
+}

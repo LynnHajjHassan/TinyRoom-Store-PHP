@@ -1,0 +1,17 @@
+/*
+This theme uses warm cream, orange, and brown colours.
+The variables below change the same website layout without changing the HTML.
+*/
+:root {
+ --page-background:linear-gradient(180deg,#fffaf2,#f5e9dc); --text-colour:#4b3a31;
+ --surface:#fffdf9; --soft-background:#f6eadc; --header-background:rgba(255,250,242,.98);
+ --footer-background:#5b4336; --footer-text:#fffaf2; --footer-link:#ffe3c2;
+ --primary:#a45f3b; --primary-dark:#7f4529; --button-text:#fff;
+ --secondary:#ead4bd; --secondary-text:#4b3326; --link-colour:#8f4d2d; --link-hover:#6f341d;
+ --nav-text:#503c31; --nav-active:#f0d7bd; --nav-active-text:#70391f;
+ --border-colour:#dbc6b1; --input-background:#fffefa; --focus-ring:rgba(164,95,59,.22);
+ --hero-background:linear-gradient(135deg,#fffaf2,#edd1b6); --shadow:rgba(86,59,43,.13);
+ --shadow-strong:rgba(86,59,43,.24); --price-colour:#8d4625; --badge-background:#f7dcc4;
+ --badge-text:#704026; --table-heading:#f4e0cd; --code-background:#f3e5d8;
+ --success:#4b7048; --error:#a13b2f; --warning:#b47c11;
+}

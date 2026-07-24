@@ -1,0 +1,17 @@
+# Never upload the real database password.
+config/config.php
+
+# Mac and editor files.
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
+
+# Temporary files and logs.
+*.log
+*.tmp
+
+# Never upload private grading credentials or local database exports.
+SUBMISSION_NOTES_PRIVATE.txt
+database/*.sql.gz
+database/*.zip
