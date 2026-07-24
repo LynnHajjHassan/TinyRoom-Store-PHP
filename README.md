@@ -26,7 +26,7 @@ Read `INSTALLATION.md` before uploading.
 
 ## Code comments
 
-The PHP, HTML, CSS, JavaScript, and SQL files contain very easy English comments.
+The PHP, HTML, CSS, JavaScript, and SQL files contain comments.
 The comments explain the purpose of each file, important functions, forms, database work,
 templates, administrator tools, graphs, APIs, and responsive design.
 
